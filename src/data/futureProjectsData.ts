@@ -13,6 +13,7 @@ export interface FutureProjectLine {
   statusText: string;
   progressPercent?: number; // e.g. 85 for 85%
   targetYear?: string; // e.g. "2025" or "2026"
+  targetSource?: string; // Hedef açılış tarihinin kaynağı
   progressDetailsUrl?: string; // İlerleme detayları için dış kaynak bağlantısı
   progressAsOf?: string; // İlerleme verisinin tarihi (ör. "Ekim 2026 sonu")
   progressSource?: string; // İlerleme verisinin kaynağı
@@ -60,8 +61,10 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     statusText: 'İnşaatı Devam Ediyor',
     // Fiziki ilerleme: %26 (Ekim 2026 sonu) — kaynak: İBB Çözüm Merkezi,
     // metrometre.com/hat/1-m1b-kirazli-halkali-universite (19.11.2026) üzerinden.
-    // Hedef açılış yılı: resmi bir kaynak bulunamadığı için boş bırakıldı.
+    // Hedef açılış: metrometre.com'un tahmini (Aralık 2029); sayfa bu tarih için ayrı kaynak göstermiyor.
     progressPercent: 26,
+    targetYear: 'Aralık 2029',
+    targetSource: 'metrometre.com (tahmini)',
     progressAsOf: 'Ekim 2026 sonu',
     progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
     progressDetailsUrl: 'https://metrometre.com/hat/1-m1b-kirazli-halkali-universite',

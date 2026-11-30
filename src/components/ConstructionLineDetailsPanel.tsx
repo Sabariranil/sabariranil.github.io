@@ -91,9 +91,18 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
           {/* Progress */}
           {progress !== undefined && (
             <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3.5">
-              <div className="flex items-center justify-between text-xs mb-2">
-                <span className="text-neutral-400">Fiziki ilerleme</span>
-                <span className="font-mono font-bold text-white">%{progress}</span>
+              <div className="flex items-center justify-between gap-3 text-xs mb-2">
+                <span className="text-neutral-400">
+                  Fiziki ilerleme <span className="font-mono font-bold text-white">%{progress}</span>
+                </span>
+                {line.targetYear && (
+                  <span className="text-neutral-400 text-right">
+                    Hedef açılış{' '}
+                    <span className="font-mono font-bold text-white bg-neutral-950 px-1.5 py-0.5 rounded-lg border border-neutral-800">
+                      {line.targetYear}
+                    </span>
+                  </span>
+                )}
               </div>
               <div className="h-2 rounded-full bg-neutral-950 overflow-hidden border border-neutral-800">
                 <div style={{ width: `${progress}%` }} className="h-full rounded-full bg-amber-400" />
@@ -102,6 +111,9 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                 <p className="text-[10px] text-neutral-500 mt-2">
                   {[line.progressAsOf, line.progressSource && `Kaynak: ${line.progressSource}`].filter(Boolean).join(' • ')}
                 </p>
+              )}
+              {line.targetYear && line.targetSource && (
+                <p className="text-[10px] text-neutral-500 mt-0.5">Hedef açılış kaynağı: {line.targetSource}</p>
               )}
             </div>
           )}
