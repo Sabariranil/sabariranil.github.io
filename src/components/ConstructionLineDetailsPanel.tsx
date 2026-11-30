@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, ExternalLink, HardHat, Train, X } from 'lucide-react';
+import { Building, ChevronDown, ExternalLink, HardHat, History, Train, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -14,6 +14,7 @@ interface ConstructionLineDetailsPanelProps {
  */
 export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanelProps> = ({ line, onClose }) => {
   const progress = line.progressPercent;
+  const [isChronologyOpen, setIsChronologyOpen] = useState(false);
 
   return (
     <>
@@ -115,6 +116,55 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                 <p className="text-[11px] text-neutral-400 mt-1">
                   İhale: {[line.tenderDate, line.tenderAmount].filter(Boolean).join(' · ')}
                 </p>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible line chronology */}
+          {line.chronology && line.chronology.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsChronologyOpen((v) => !v)}
+                aria-expanded={isChronologyOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <History className="w-3.5 h-3.5 text-amber-300" />
+                  Hat Kronolojisi
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isChronologyOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isChronologyOpen && (
+                <ol className="px-3.5 pb-3.5 space-y-3 border-t border-neutral-800 pt-3">
+                  {line.chronology.map((item, i) => (
+                    <li key={i} className="relative pl-4">
+                      <span
+                        style={{ backgroundColor: line.color }}
+                        className="absolute left-0 top-1.5 w-2 h-2 rounded-full"
+                      />
+                      <p className="text-[11px] font-mono font-bold text-amber-300">{item.date}</p>
+                      <p className="text-xs text-neutral-200 leading-snug mt-0.5">{item.text}</p>
+                      <p className="text-[10px] text-neutral-500 mt-1 flex flex-wrap gap-x-2 gap-y-0.5">
+                        <span>Kaynak:</span>
+                        {item.sources.map((s, j) => (
+                          <a
+                            key={j}
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-neutral-600 hover:text-neutral-300"
+                          >
+                            {s.label}
+                          </a>
+                        ))}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               )}
             </div>
           )}

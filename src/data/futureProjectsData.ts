@@ -19,6 +19,11 @@ export interface FutureProjectLine {
   contractor?: string; // Yüklenici firma / iş ortaklığı
   tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
   tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
+  chronology?: {
+    date: string;
+    text: string;
+    sources: { label: string; url: string }[];
+  }[];
   authority: 'İBB' | 'UAB';
   authorityFullName: string;
   lengthKm: number;
@@ -55,6 +60,61 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     contractor: 'Kalyon İnşaat – Özgün Yapı İş Ortaklığı',
     tenderDate: 'Ocak 2025',
     tenderAmount: '21,98 milyar TL',
+    chronology: [
+      {
+        date: '3 Mart 2017',
+        text: 'İlk ihale yapıldı; aynı yıl yer teslimiyle yapıma başlandı.',
+        sources: [
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/iki-ilceyi-birbirine-baglayacak-kirazli-halkali-metrosunda-yeni-gelisme-p106149' },
+          { label: 'Yeni Birlik (İBB açıklaması)', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+        ],
+      },
+      {
+        date: 'Aralık 2017 – Ocak 2018',
+        text: 'Ödenek yetersizliği ve kredi bulunamaması nedeniyle yapım tamamen durdu. Fiziki ilerleme İBB\'ye göre %2,5; bazı kaynaklarda %4.',
+        sources: [
+          { label: 'Yeni Birlik (İBB açıklaması)', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+          { label: 'ANKA', url: 'https://ankahaber.net/haber/detay/ibbnin_kirazlihalkali_metrosu_icin_ihale_yapildi_206195' },
+        ],
+      },
+      {
+        date: 'Aralık 2020',
+        text: 'İBB, bu hat dahil 4 metro hattı için 580 milyon dolarlık Eurobond ihraç etti; Kirazlı–Halkalı\'ya 170 milyon € ayrıldı.',
+        sources: [
+          { label: 'İBB Finansman', url: 'https://finansman.ibb.istanbul/en/?p=1429' },
+          { label: 'Yeni Birlik (İBB açıklaması)', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+        ],
+      },
+      {
+        date: 'Şubat 2021',
+        text: 'Kirazlı–Fatih arasını kapsayan 1. etapta yapım işleri yeniden başladı.',
+        sources: [
+          { label: 'Yeni Birlik (İBB açıklaması)', url: 'https://www.gazetebirlik.com/istanbul-haberleri/2-metro-hatti-icin-yeniden-ihale-yapilacak-81745/81745' },
+        ],
+      },
+      {
+        date: '2022',
+        text: 'Yüklenici tek taraflı fesih hakkını kullandı ve çalışmalar durdu. Haziran 2022\'de İBB, fiziki ilerlemenin %15\'i geçemediğini belirterek yeniden ihaleye çıkılacağını açıkladı.',
+        sources: [
+          { label: 'Sözcü', url: 'https://www.sozcu.com.tr/iki-ilceyi-birbirine-baglayacak-kirazli-halkali-metrosunda-yeni-gelisme-p106149' },
+          { label: 'Ekonomim', url: 'https://www.ekonomim.com/gundem/istanbulda-yapimi-devam-eden-iki-metro-hattinin-ihalesi-yenilenecek-haberi-662012' },
+        ],
+      },
+      {
+        date: 'Kasım 2024',
+        text: 'Yeniden yapılan ihaleye 6 firma teklif verdi; en düşük teklif Kalyon İnşaat – Özgün Yapı İş Ortaklığı\'ndan geldi.',
+        sources: [
+          { label: 'ANKA', url: 'https://ankahaber.net/haber/detay/ibbnin_kirazlihalkali_metrosu_icin_ihale_yapildi_206195' },
+        ],
+      },
+      {
+        date: 'Ocak 2025',
+        text: 'İhale 21,98 milyar TL ile Kalyon İnşaat – Özgün Yapı İş Ortaklığı\'na verildi.',
+        sources: [
+          { label: 'Evrensel', url: 'https://www.evrensel.net/haber/538998/ibbnin-metro-ihalesi-kalyon-ozgun-ortakligina-gitti' },
+        ],
+      },
+    ],
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
     // Uzunluk ve istasyon sayısı: İBB Raylı Sistemler Dairesi Başkanlığı (X, Haziran 2026)
