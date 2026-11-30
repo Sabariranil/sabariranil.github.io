@@ -715,10 +715,8 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         L.DomEvent.stopPropagation(e.originalEvent);
         if (e.originalEvent.stopPropagation) e.originalEvent.stopPropagation();
       }
-      const detail = getLineDetail(selectedConstructionLine.code) || getLineDetail(selectedConstructionLine.name);
-      if (detail && onSelectLine) {
-        onSelectLine(detail);
-      }
+      // İnşaat hatlarının detayları şimdilik boş: uzatması yapılan mevcut hattın
+      // (ör. M1B) bilgileri gösterilmiyor.
     };
 
     mainLine.on('click', handleConstructionLineClick);
@@ -844,20 +842,6 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            {onSelectLine && (
-              <button
-                type="button"
-                onClick={() => {
-                  const detail = getLineDetail(selectedConstructionLine.code) || getLineDetail(selectedConstructionLine.name);
-                  if (detail) onSelectLine(detail);
-                }}
-                className="flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-white px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 transition-colors cursor-pointer"
-                title="İnşaat hattının detaylarını görüntüle"
-              >
-                <Train className="w-3 h-3" />
-                <span>Detaylar</span>
-              </button>
-            )}
 
             {onOpenConstructionList && (
               <button
