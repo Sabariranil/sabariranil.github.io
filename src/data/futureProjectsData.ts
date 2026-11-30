@@ -36,10 +36,13 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     category: 'construction',
     color: '#EE2229',
     statusText: 'İnşaatı Devam Ediyor',
-    progressPercent: 24,
-    targetYear: '2028',
+    // Fiziki ilerleme: %26 (Ekim 2026 sonu) — kaynak: İBB Çözüm Merkezi,
+    // metrometre.com/hat/1-m1b-kirazli-halkali-universite (19.11.2026) üzerinden.
+    // Hedef açılış yılı: resmi bir kaynak bulunamadığı için boş bırakıldı.
+    progressPercent: 26,
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk ve istasyon sayısı: İBB Raylı Sistemler Dairesi Başkanlığı (X, Haziran 2026)
     lengthKm: 6.2,
     stationCount: 5,
     description: 'M1B hattını Kirazlı\'dan batıya doğru uzatarak Barbaros, Malazgirt, Mimar Sinan, Fatih ve Halkalı Üniversite istasyonlarına bağlayan 6.2 km\'lik metro etabı.',
