@@ -839,7 +839,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
               {selectedConstructionLine.shortName}
             </span>
             <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
-              %{selectedConstructionLine.progressPercent}
+              %{selectedConstructionLine.progressPercent?.toLocaleString('tr-TR')}
             </span>
           </div>
 

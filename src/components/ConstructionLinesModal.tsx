@@ -53,7 +53,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
     if (UNDER_CONSTRUCTION_LINES.length === 0) return '0';
     const total = UNDER_CONSTRUCTION_LINES.reduce((sum, l) => sum + (l.progressPercent || 0), 0);
     const avg = total / UNDER_CONSTRUCTION_LINES.length;
-    return avg % 1 === 0 ? avg.toString() : avg.toFixed(1);
+    return avg.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
   }, []);
 
   const ibbCount = useMemo(() => UNDER_CONSTRUCTION_LINES.filter((l) => l.authority === 'İBB').length, []);
@@ -289,7 +289,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                         />
                       </div>
                       <span className="font-mono font-bold text-[11px] text-white shrink-0">
-                        %{progress}
+                        %{progress.toLocaleString('tr-TR')}
                       </span>
                     </div>
 

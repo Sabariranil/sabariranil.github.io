@@ -93,7 +93,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
             <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3.5">
               <div className="flex items-center justify-between gap-3 text-xs mb-2">
                 <span className="text-neutral-400">
-                  Fiziki ilerleme <span className="font-mono font-bold text-white">%{progress}</span>
+                  Fiziki ilerleme <span className="font-mono font-bold text-white">%{progress.toLocaleString('tr-TR')}</span>
                 </span>
                 {line.targetYear && (
                   <span className="text-neutral-400 text-right">

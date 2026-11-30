@@ -219,6 +219,114 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
       { name: 'Halkalı Üniversite', coordinates: [28.789636, 41.034683] },
     ],
   },
+  {
+    id: 'const-m7-mahmutbey-hastane',
+    code: 'M7',
+    name: 'Mahmutbey - Hastane Uzatması',
+    shortName: 'Mahmutbey - Hastane',
+    category: 'construction',
+    color: '#F490B3',
+    statusText: 'İnşaatı Devam Ediyor',
+    // Fiziki ilerleme: %57,5 (Eylül 2026 sonu) — kaynak: İBB Çözüm Merkezi,
+    // metrometre.com/hat/69-m7-mahmutbey-hastane (19.11.2026) üzerinden.
+    // Hedef açılış: metrometre.com (Aralık 2028; Ekim 2026'da Haziran 2028'den ertelendi).
+    progressPercent: 57.5,
+    progressAsOf: 'Eylül 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
+    targetYear: 'Aralık 2028',
+    targetSource: 'metrometre.com',
+    progressDetailsUrl: 'https://metrometre.com/hat/69-m7-mahmutbey-hastane',
+    authority: 'İBB',
+    authorityFullName: 'İstanbul Büyükşehir Belediyesi',
+    // Uzunluk, istasyon sayısı ve istasyon adları: metrometre.com
+    lengthKm: 7.2,
+    stationCount: 6,
+    // Yüklenici ve ihale: 11 Temmuz 2017 ihalesi, 3,049 milyar TL (Emlaknews, Birgün);
+    // IC İçtaş projeyi kendi sitesinde "devam ediyor" olarak gösteriyor.
+    contractor: 'Makyol – Astur – IC İçtaş İş Ortaklığı',
+    tenderDate: 'Temmuz 2017',
+    tenderAmount: '3,05 milyar TL',
+    description: 'M7 hattını Mahmutbey\'den batıya doğru uzatarak Bölge Parkı, Atatürk Mahallesi, Toplu Konutlar, Tema Park ve Hastane istasyonlarına bağlayan 7,2 km\'lik metro etabı.',
+    coordinates: [
+      // Güzergah: istasyon konumları verilen kesin koordinatlar; istasyonlar arası düz çizgi (yaklaşık)
+      [28.831071, 41.055151], // Mahmutbey
+      [28.818769, 41.061556], // Bölge Parkı
+      [28.797558, 41.051797], // Atatürk Mahallesi
+      [28.788508, 41.055067], // Toplu Konutlar
+      [28.772825, 41.058333], // Tema Park
+      [28.763036, 41.05635], // Hastane
+    ],
+    stations: [
+      { name: 'Bölge Parkı', coordinates: [28.818769, 41.061556] },
+      { name: 'Atatürk Mahallesi', coordinates: [28.797558, 41.051797], isTransfer: true, transfers: ['M9'] },
+      { name: 'Toplu Konutlar', coordinates: [28.788508, 41.055067] },
+      { name: 'Tema Park', coordinates: [28.772825, 41.058333], isTransfer: true, transfers: ['M11'] },
+      { name: 'Hastane', coordinates: [28.763036, 41.05635] },
+    ],
+    chronology: [
+      {
+        date: '11 Temmuz 2017',
+        text: 'Mahmutbey–Bahçeşehir–Esenyurt hattının ihalesi yapıldı; 3,05 milyar TL bedelle Makyol–Astur–IC İçtaş ortaklığı aldı.',
+        sources: [
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-oyle-engellemeler-oyle-sikintilar-yasiyoruz-ki-bazen-insan-utanc-duyuyor-410341' },
+          { label: 'Emlaknews', url: 'https://www.emlaknews.com.tr/haberler/mahmutbey-esenyurt-metro-hattina-2-ilave-istasyon-geliyor/' },
+        ],
+      },
+      {
+        date: '29 Aralık 2017',
+        text: 'Aynı dönemde ihale edilen hatlarla birlikte bir yazıyla durduruldu; 2019\'a kadar fiziki olarak hiç başlanmadı.',
+        sources: [
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-ndan-ibb-deki-akp-donemi-aciklamasi-tam-bir-israf-duzeni-kurmuslardi-333368' },
+          { label: 'Hibya (İBB açıklaması)', url: 'https://hibya.com/esenyurt-metro-hattinda-calismalar-suruyor-907662' },
+        ],
+      },
+      {
+        date: 'Aralık 2020',
+        text: 'İBB\'nin 580 milyon dolarlık Eurobond ihracından bu hatta 220 milyon € ayrıldı.',
+        sources: [
+          { label: 'İBB Finansman', url: 'https://finansman.ibb.istanbul/en/?p=1429' },
+          { label: 'RailwayTurkey', url: 'https://www.railwayturkey.com/mahmutbey-metrosu-esenyurta-uzaniyor' },
+        ],
+      },
+      {
+        date: 'Ağustos 2021',
+        text: 'Mahmutbey–Kanuni Sultan Süleyman Hastanesi ilk etabında yapım işleri başladı; o dönemki hedef 2024\'tü.',
+        sources: [
+          { label: 'Yeni Birlik', url: 'https://www.gazetebirlik.com/istanbul-haberleri/mahmutbey-metrosu-esenyurta-uzaniyor/66101' },
+          { label: 'Haberler.com', url: 'https://www.haberler.com/haberler/mahmutbey-bahcesehir-esenyurt-metro-hatti-nin-ilk-14364056-haberi/' },
+        ],
+      },
+      {
+        date: 'Kasım 2022',
+        text: 'Tünelleri açacak 2 TBM, Küçükçekmece Atakent\'teki şantiyeye indirildi.',
+        sources: [
+          { label: 'Birgün', url: 'https://www.birgun.net/haber/imamoglu-oyle-engellemeler-oyle-sikintilar-yasiyoruz-ki-bazen-insan-utanc-duyuyor-410341' },
+        ],
+      },
+      {
+        date: 'Ağustos 2023',
+        text: 'Tema Hastanesi bölümünden Mahmutbey yönüne ilerleyen TBM kazısında 2,2 km tamamlandı.',
+        sources: [
+          { label: 'Medyascope', url: 'https://medyascope.tv/2023/08/17/ekrem-imamoglu-istanbulun-batisina-ilk-metronun-erisimi-basliyor/' },
+        ],
+      },
+      {
+        date: 'Nisan 2026',
+        text: 'İBB, ilk etapta fiziki ilerlemenin %53\'e ulaştığını ve hedefin 2027 sonu olduğunu açıkladı.',
+        sources: [
+          { label: 'T24', url: 'https://t24.com.tr/gundem/besiktastan-esenyurta-uzanan-metro-hatti-2027de-acilacak-ibbnin-devraldigi-metro-projesinde-ilerlemeler-suruyor,1314746' },
+        ],
+      },
+      {
+        date: 'Ekim 2026',
+        text: 'Hedef açılış Aralık 2028\'e ertelendi; ilk TBM çıkışının Kasım 2026 sonunda yapılması planlandı.',
+        sources: [
+          { label: 'RayHaber', url: 'https://rayhaber.com/2026/10/mahmutbey-esenyurt-metrosunda-2028-yili-sonu-hedefleniyor/' },
+          { label: 'metrometre.com', url: 'https://metrometre.com/hat/69-m7-mahmutbey-hastane' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const PLANNED_PROJECT_LINES: FutureProjectLine[] = [
