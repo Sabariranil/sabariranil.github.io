@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, ChevronDown, ExternalLink, HardHat, History, Train, X } from 'lucide-react';
+import { Building, ChevronDown, ExternalLink, HardHat, History, Megaphone, Train, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -15,6 +15,25 @@ interface ConstructionLineDetailsPanelProps {
 export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanelProps> = ({ line, onClose }) => {
   const progress = line.progressPercent;
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
+  const [isPostsOpen, setIsPostsOpen] = useState(false);
+
+  // Paylaşımları platform → hesap sırasıyla grupla
+  const postGroups = (line.officialPosts || []).reduce<
+    { platform: string; accounts: { account: string; posts: { url: string; date?: string }[] }[] }[]
+  >((groups, p) => {
+    let g = groups.find((x) => x.platform === p.platform);
+    if (!g) {
+      g = { platform: p.platform, accounts: [] };
+      groups.push(g);
+    }
+    let a = g.accounts.find((x) => x.account === p.account);
+    if (!a) {
+      a = { account: p.account, posts: [] };
+      g.accounts.push(a);
+    }
+    a.posts.push({ url: p.url, date: p.date });
+    return groups;
+  }, []);
 
   return (
     <>
@@ -165,6 +184,59 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                     </li>
                   ))}
                 </ol>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible official posts */}
+          {postGroups.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsPostsOpen((v) => !v)}
+                aria-expanded={isPostsOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <Megaphone className="w-3.5 h-3.5 text-amber-300" />
+                  Yetkili Paylaşımları
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isPostsOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isPostsOpen && (
+                <div className="px-3.5 pb-3.5 border-t border-neutral-800 pt-3 space-y-3">
+                  {postGroups.map((g) => (
+                    <div key={g.platform}>
+                      <p className="text-[10px] uppercase tracking-wider font-bold text-neutral-500 mb-1.5">
+                        {g.platform === 'X' ? 'Twitter / X' : g.platform}
+                      </p>
+                      <div className="space-y-2">
+                        {g.accounts.map((a) => (
+                          <div key={a.account}>
+                            <p className="text-xs font-semibold text-neutral-200">{a.account}</p>
+                            <div className="flex flex-wrap gap-1.5 mt-1">
+                              {a.posts.map((p, i) => (
+                                <a
+                                  key={p.url}
+                                  href={p.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                >
+                                  <ExternalLink className="w-3 h-3 shrink-0" />
+                                  <span>{p.date || `Video ${i + 1}`}</span>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           )}

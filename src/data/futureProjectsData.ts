@@ -19,6 +19,12 @@ export interface FutureProjectLine {
   contractor?: string; // Yüklenici firma / iş ortaklığı
   tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
   tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
+  officialPosts?: {
+    platform: 'X' | 'YouTube';
+    account: string;
+    url: string;
+    date?: string; // X gönderilerinde tarih, gönderi kimliğinden hesaplandı
+  }[];
   chronology?: {
     date: string;
     text: string;
@@ -60,6 +66,17 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     contractor: 'Kalyon İnşaat – Özgün Yapı İş Ortaklığı',
     tenderDate: 'Ocak 2025',
     tenderAmount: '21,98 milyar TL',
+    officialPosts: [
+      { platform: 'X', account: 'Pelin Alpkökin', date: '15.11.2025', url: 'https://x.com/alpkokin_pelin/status/1989762038307156431' },
+      { platform: 'X', account: 'Nuri Aslan', date: '04.06.2026', url: 'https://x.com/nuriaslan_tr/status/2062612093723988328' },
+      { platform: 'X', account: 'Nuri Aslan', date: '29.07.2026', url: 'https://x.com/nuriaslan_tr/status/2082508569321086991' },
+      { platform: 'X', account: 'İBB Raylı Sistemler DB', date: '16.10.2025', url: 'https://x.com/RAYLISISTEM_DB/status/1978809406239191132' },
+      { platform: 'X', account: 'İBB Raylı Sistemler DB', date: '05.06.2026', url: 'https://x.com/RAYLISISTEM_DB/status/2062837828485013996' },
+      { platform: 'X', account: 'İBB Raylı Sistemler DB', date: '29.07.2026', url: 'https://x.com/RAYLISISTEM_DB/status/2082545020893085904' },
+      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=nJuvKKI6aAE' },
+      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=w9IZ8htpVlM' },
+      { platform: 'YouTube', account: 'İBB TV', url: 'https://www.youtube.com/watch?v=ywIStZa8n-k' },
+    ],
     chronology: [
       {
         date: '3 Mart 2017',
