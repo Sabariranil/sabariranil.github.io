@@ -14,6 +14,9 @@ export interface FutureProjectLine {
   progressPercent?: number; // e.g. 85 for 85%
   targetYear?: string; // e.g. "2025" or "2026"
   progressDetailsUrl?: string; // İlerleme detayları için dış kaynak bağlantısı
+  contractor?: string; // Yüklenici firma / iş ortaklığı
+  tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
+  tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
   authority: 'İBB' | 'UAB';
   authorityFullName: string;
   lengthKm: number;
@@ -42,6 +45,12 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // Hedef açılış yılı: resmi bir kaynak bulunamadığı için boş bırakıldı.
     progressPercent: 26,
     progressDetailsUrl: 'https://metrometre.com/hat/1-m1b-kirazli-halkali-universite',
+    // Yüklenici ve ihale: "Kirazlı-Halkalı Üniversite Metro Hattı İnşaat ve Elektromekanik
+    // İşler ile M1 Hattı Elektromekanik İşi" — en düşük teklif 21.982.861.000 TL (haberler.com,
+    // haber.sol.org.tr); ihale Kalyon-Özgün ortaklığına verildi (Evrensel, 05.01.2025).
+    contractor: 'Kalyon İnşaat – Özgün Yapı İş Ortaklığı',
+    tenderDate: 'Ocak 2025',
+    tenderAmount: '21,98 milyar TL',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
     // Uzunluk ve istasyon sayısı: İBB Raylı Sistemler Dairesi Başkanlığı (X, Haziran 2026)

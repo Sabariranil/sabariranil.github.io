@@ -305,6 +305,18 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                     )}
                   </div>
 
+                  {line.contractor && (
+                    <div className="text-[10px] text-neutral-400 leading-snug">
+                      <span className="text-neutral-500">Yüklenici:</span>{' '}
+                      <span className="text-neutral-200 font-semibold">{line.contractor}</span>
+                      {(line.tenderDate || line.tenderAmount) && (
+                        <span className="text-neutral-500">
+                          {' '}• İhale: {[line.tenderDate, line.tenderAmount].filter(Boolean).join(' · ')}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
                   {line.progressDetailsUrl && (
                     <a
                       href={line.progressDetailsUrl}
