@@ -3,6 +3,7 @@ import { FutureProjectLine, UNDER_CONSTRUCTION_LINES } from '../data/futureProje
 import {
   Calendar,
   CheckCircle2,
+  ExternalLink,
   Clock,
   Compass,
   HardHat,
@@ -303,6 +304,19 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
                     </div>
                     )}
                   </div>
+
+                  {line.progressDetailsUrl && (
+                    <a
+                      href={line.progressDetailsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-1 text-[10px] text-amber-300/90 hover:text-amber-200 w-fit"
+                    >
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                      <span>İlerleme detayları için: metrometre.com</span>
+                    </a>
+                  )}
                 </div>
               </div>
             );

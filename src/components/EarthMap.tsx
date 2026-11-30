@@ -842,6 +842,18 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
+            {selectedConstructionLine.progressDetailsUrl && (
+              <a
+                href={selectedConstructionLine.progressDetailsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-white px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 transition-colors cursor-pointer"
+                title="İlerleme detayları: metrometre.com (yeni sekmede açılır)"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>İlerleme Detayları</span>
+              </a>
+            )}
 
             {onOpenConstructionList && (
               <button
