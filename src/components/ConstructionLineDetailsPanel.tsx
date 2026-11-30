@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FutureProjectLine } from '../data/futureProjectsData';
-import { Building, ChevronDown, ExternalLink, HardHat, History, Megaphone, Train, X } from 'lucide-react';
+import { Building, ChevronDown, ExternalLink, HardHat, History, Megaphone, Train, TrainFront, X } from 'lucide-react';
 
 interface ConstructionLineDetailsPanelProps {
   line: FutureProjectLine;
@@ -16,6 +16,7 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
   const progress = line.progressPercent;
   const [isChronologyOpen, setIsChronologyOpen] = useState(false);
   const [isPostsOpen, setIsPostsOpen] = useState(false);
+  const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
 
   // Paylaşımları platform → hesap sırasıyla grupla
   const postGroups = (line.officialPosts || []).reduce<
@@ -135,6 +136,51 @@ export const ConstructionLineDetailsPanel: React.FC<ConstructionLineDetailsPanel
                 <p className="text-[11px] text-neutral-400 mt-1">
                   İhale: {[line.tenderDate, line.tenderAmount].filter(Boolean).join(' · ')}
                 </p>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible vehicles */}
+          {line.vehicles && line.vehicles.length > 0 && (
+            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsVehiclesOpen((v) => !v)}
+                aria-expanded={isVehiclesOpen}
+                className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-neutral-800/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
+                  <TrainFront className="w-3.5 h-3.5 text-amber-300" />
+                  Araçlar
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-neutral-400 transition-transform ${isVehiclesOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {isVehiclesOpen && (
+                <dl className="px-3.5 pb-3.5 border-t border-neutral-800 pt-3 space-y-2.5">
+                  {line.vehicles.map((v, i) => (
+                    <div key={i}>
+                      <dt className="text-[10px] uppercase tracking-wider font-bold text-neutral-500">{v.label}</dt>
+                      <dd className="text-xs text-neutral-200 leading-snug mt-0.5">{v.value}</dd>
+                      <p className="text-[10px] text-neutral-500 mt-0.5 flex flex-wrap gap-x-2">
+                        <span>Kaynak:</span>
+                        {v.sources.map((s, j) => (
+                          <a
+                            key={j}
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-neutral-600 hover:text-neutral-300"
+                          >
+                            {s.label}
+                          </a>
+                        ))}
+                      </p>
+                    </div>
+                  ))}
+                </dl>
               )}
             </div>
           )}

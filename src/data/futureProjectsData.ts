@@ -19,6 +19,11 @@ export interface FutureProjectLine {
   contractor?: string; // Yüklenici firma / iş ortaklığı
   tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
   tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
+  vehicles?: {
+    label: string;
+    value: string;
+    sources: { label: string; url: string }[];
+  }[];
   officialPosts?: {
     platform: 'X' | 'YouTube';
     account: string;
@@ -66,6 +71,53 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     contractor: 'Kalyon İnşaat – Özgün Yapı İş Ortaklığı',
     tenderDate: 'Ocak 2025',
     tenderAmount: '21,98 milyar TL',
+    vehicles: [
+      {
+        label: 'Araç sayısı',
+        value: '272 metro aracı (68 set × 4 vagon)',
+        sources: [
+          { label: 'Yatırımlar', url: 'https://yatirimlar.com/haber/ibb-100-yeni-metro-aracinin-ilk-setini-tanitti-272-yeni-metro-aracinin-alim-surecini-baslatti_255214' },
+          { label: 'CNN Türk', url: 'https://www.cnnturk.com/video/turkiye/istanbula-ucuncu-surucusuz-metro-hatti-geliyor-803904' },
+        ],
+      },
+      {
+        label: 'Finansman',
+        value: '571,2 milyon € (2026\'da onaylanan dış borçlanma)',
+        sources: [
+          { label: 'Türkiye Today', url: 'https://www.turkiyetoday.com/business/istanbul-approves-1b-borrowing-for-422-metro-train-cars-3219942' },
+          { label: 'Yatırımlar', url: 'https://yatirimlar.com/haber/ibb-100-yeni-metro-aracinin-ilk-setini-tanitti-272-yeni-metro-aracinin-alim-surecini-baslatti_255214' },
+        ],
+      },
+      {
+        label: 'Durum',
+        value: 'Alım süreci Ağustos 2026 itibarıyla başlatıldı; üretici henüz açıklanmadı.',
+        sources: [
+          { label: 'Yatırımlar', url: 'https://yatirimlar.com/haber/ibb-100-yeni-metro-aracinin-ilk-setini-tanitti-272-yeni-metro-aracinin-alim-surecini-baslatti_255214' },
+        ],
+      },
+      {
+        label: 'İşletme',
+        value: 'Sürücüsüz; 80 km/s azami hız (2018 planı)',
+        sources: [
+          { label: 'CNN Türk', url: 'https://www.cnnturk.com/video/turkiye/istanbula-ucuncu-surucusuz-metro-hatti-geliyor-803904' },
+        ],
+      },
+      {
+        label: 'Araç üstü sinyalizasyon',
+        value: 'ASELSAN (Yenikapı–Otogar–Havalimanı–Kirazlı–Halkalı hattı için CBTC)',
+        sources: [
+          { label: 'Hürriyet Daily News', url: 'https://hurriyetdailynews.com/turkeys-defense-giant-aselsan-signs-20-mln-deal-with-metro-istanbul-140991' },
+          { label: 'Metro İstanbul', url: 'https://metro.istanbul/Content/assets/uploaded/Metro_İstanbul_Kurumsal_Hizmetleri_2021.pdf' },
+        ],
+      },
+      {
+        label: '2017 planı',
+        value: 'İlk ihalede 272 aracın CRRC\'den alınması öngörülmüştü (2,45 milyar TL).',
+        sources: [
+          { label: 'RailTurkey', url: 'https://railturkey.org/2016/06/14/kirazli-halkali-metro-project/' },
+        ],
+      },
+    ],
     officialPosts: [
       { platform: 'X', account: 'Pelin Alpkökin (İBB Genel Sekreter Yardımcısı)', date: '15.11.2025', url: 'https://x.com/alpkokin_pelin/status/1989762038307156431' },
       { platform: 'X', account: 'Nuri Aslan (İBB Başkanvekili)', date: '04.06.2026', url: 'https://x.com/nuriaslan_tr/status/2062612093723988328' },
