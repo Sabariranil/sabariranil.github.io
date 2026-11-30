@@ -44,19 +44,29 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     stationCount: 5,
     description: 'M1B hattını Kirazlı\'dan batıya doğru uzatarak Barbaros, Malazgirt, Mimar Sinan, Fatih ve Halkalı Üniversite istasyonlarına bağlayan 6.2 km\'lik metro etabı.',
     coordinates: [
-      [28.8423, 41.0331], // Kirazlı
-      [28.8285, 41.0372], // Barbaros
-      [28.8142, 41.0415], // Malazgirt
-      [28.7995, 41.0468], // Mimar Sinan
-      [28.7885, 41.0435], // Fatih
-      [28.7812, 41.0362], // Halkalı Üniversite
+      // Güzergah: paylaşılan güzergah görselinden çizildi; Kirazlı ve Mimar Sinan (M9) istasyon konumlarına göre ölçeklendi (yaklaşık)
+      [28.842377, 41.031818], // Kirazlı
+      [28.841681, 41.027903],
+      [28.840375, 41.025566],
+      [28.836894, 41.024114], // Barbaros
+      [28.832108, 41.023482],
+      [28.826016, 41.02304], // Malazgirt
+      [28.820794, 41.023482],
+      [28.816617, 41.025061], // Mimar Sinan
+      [28.811221, 41.026955],
+      [28.806, 41.028724],
+      [28.801213, 41.028976], // Fatih
+      [28.799038, 41.029797],
+      [28.795556, 41.032639],
+      [28.791205, 41.034849],
+      [28.787724, 41.035291], // Halkalı Üniversite
     ],
     stations: [
-      { name: 'Barbaros', coordinates: [28.8285, 41.0372] },
-      { name: 'Malazgirt', coordinates: [28.8142, 41.0415] },
-      { name: 'Mimar Sinan', coordinates: [28.7995, 41.0468], isTransfer: true, transfers: ['M9'] },
-      { name: 'Fatih', coordinates: [28.7885, 41.0435] },
-      { name: 'Halkalı Üniversite', coordinates: [28.7812, 41.0362] },
+      { name: 'Barbaros', coordinates: [28.836894, 41.024114] },
+      { name: 'Malazgirt', coordinates: [28.826016, 41.02304] },
+      { name: 'Mimar Sinan', coordinates: [28.816617, 41.025061], isTransfer: true, transfers: ['M9'] },
+      { name: 'Fatih', coordinates: [28.801213, 41.028976] },
+      { name: 'Halkalı Üniversite', coordinates: [28.787724, 41.035291] },
     ],
   },
 ];
