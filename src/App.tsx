@@ -8,6 +8,7 @@ import { LineDetailsPanel } from './components/LineDetailsPanel';
 import { YearlyStatsModal } from './components/YearlyStatsModal';
 import { ConstructionLinesModal } from './components/ConstructionLinesModal';
 import { FutureProjectsModal } from './components/FutureProjectsModal';
+import { ConstructionLineDetailsPanel } from './components/ConstructionLineDetailsPanel';
 import { UNDER_CONSTRUCTION_LINES, FutureProjectLine } from './data/futureProjectsData';
 import { LineDetail, getLineDetail } from './data/linesData';
 
@@ -41,6 +42,14 @@ export default function App() {
   // Construction lines modal and active line on map
   const [isConstructionModalOpen, setIsConstructionModalOpen] = useState<boolean>(false);
   const [selectedConstructionLine, setSelectedConstructionLine] = useState<FutureProjectLine | null>(null);
+  const [isConstructionDetailsOpen, setIsConstructionDetailsOpen] = useState<boolean>(false);
+
+  const openConstructionDetails = () => {
+    setIsConstructionDetailsOpen(true);
+    setSelectedLine(null);
+    setSelectedFeature(null);
+    setSelectedLayer(null);
+  };
 
   // Planned Projects button state (reserved for future instructions)
   const [isProjectsActive, setIsProjectsActive] = useState<boolean>(false);
@@ -106,12 +115,9 @@ export default function App() {
             onSelectLine={(line) => {
               setSelectedConstructionLine(line);
               if (line) {
-                const detail = getLineDetail(line.code) || getLineDetail(line.name);
-                if (detail) {
-                  setSelectedLine(detail);
-                  setSelectedFeature(null);
-                  setSelectedLayer(null);
-                }
+                openConstructionDetails();
+              } else {
+                setIsConstructionDetailsOpen(false);
               }
             }}
           />
@@ -147,7 +153,11 @@ export default function App() {
             activePlacemark={selectedFeature}
             flyToCoords={flyToCoords}
             selectedConstructionLine={selectedConstructionLine}
-            onUnselectConstructionLine={() => setSelectedConstructionLine(null)}
+            onUnselectConstructionLine={() => {
+              setSelectedConstructionLine(null);
+              setIsConstructionDetailsOpen(false);
+            }}
+            onOpenConstructionDetails={openConstructionDetails}
             onOpenConstructionList={() => setIsConstructionModalOpen(true)}
             selectedLine={selectedLine}
             onSelectLine={handleSelectLine}
@@ -179,6 +189,14 @@ export default function App() {
                   handleSelectStationFromLine(selectedLine.stations[0].name);
                 }
               }}
+            />
+          )}
+
+          {/* Right-Side Construction Line Details */}
+          {isConstructionDetailsOpen && selectedConstructionLine && !selectedLine && (
+            <ConstructionLineDetailsPanel
+              line={selectedConstructionLine}
+              onClose={() => setIsConstructionDetailsOpen(false)}
             />
           )}
 

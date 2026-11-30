@@ -14,6 +14,8 @@ export interface FutureProjectLine {
   progressPercent?: number; // e.g. 85 for 85%
   targetYear?: string; // e.g. "2025" or "2026"
   progressDetailsUrl?: string; // İlerleme detayları için dış kaynak bağlantısı
+  progressAsOf?: string; // İlerleme verisinin tarihi (ör. "Ekim 2026 sonu")
+  progressSource?: string; // İlerleme verisinin kaynağı
   contractor?: string; // Yüklenici firma / iş ortaklığı
   tenderDate?: string; // İhale sonucunun tarihi (ör. "Ocak 2025")
   tenderAmount?: string; // İhale (sözleşme) bedeli, okunabilir metin
@@ -44,6 +46,8 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // metrometre.com/hat/1-m1b-kirazli-halkali-universite (19.11.2026) üzerinden.
     // Hedef açılış yılı: resmi bir kaynak bulunamadığı için boş bırakıldı.
     progressPercent: 26,
+    progressAsOf: 'Ekim 2026 sonu',
+    progressSource: 'İBB Çözüm Merkezi (metrometre.com üzerinden)',
     progressDetailsUrl: 'https://metrometre.com/hat/1-m1b-kirazli-halkali-universite',
     // Yüklenici ve ihale: "Kirazlı-Halkalı Üniversite Metro Hattı İnşaat ve Elektromekanik
     // İşler ile M1 Hattı Elektromekanik İşi" — en düşük teklif 21.982.861.000 TL (haberler.com,

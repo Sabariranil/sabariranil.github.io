@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate, formatDateLong } from '../utils/dateUtils';
-import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train, ExternalLink } from 'lucide-react';
+import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train } from 'lucide-react';
 import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';
@@ -19,6 +19,7 @@ interface EarthMapProps {
   flyToCoords?: [number, number] | null; // [lng, lat]
   selectedConstructionLine?: FutureProjectLine | null;
   onUnselectConstructionLine?: () => void;
+  onOpenConstructionDetails?: () => void;
   onOpenConstructionList?: () => void;
   selectedLine?: LineDetail | null;
   onSelectLine?: (line: LineDetail | null) => void;
@@ -146,6 +147,7 @@ export const EarthMap: React.FC<EarthMapProps> = ({
   flyToCoords,
   selectedConstructionLine,
   onUnselectConstructionLine,
+  onOpenConstructionDetails,
   onOpenConstructionList,
   selectedLine,
   onSelectLine,
@@ -715,8 +717,8 @@ export const EarthMap: React.FC<EarthMapProps> = ({
         L.DomEvent.stopPropagation(e.originalEvent);
         if (e.originalEvent.stopPropagation) e.originalEvent.stopPropagation();
       }
-      // İnşaat hatlarının detayları şimdilik boş: uzatması yapılan mevcut hattın
-      // (ör. M1B) bilgileri gösterilmiyor.
+      // Uzatması yapılan mevcut hattın (ör. M1B) değil, inşaat hattının kendi detay paneli açılır.
+      onOpenConstructionDetails?.();
     };
 
     mainLine.on('click', handleConstructionLineClick);
@@ -842,17 +844,16 @@ export const EarthMap: React.FC<EarthMapProps> = ({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            {selectedConstructionLine.progressDetailsUrl && (
-              <a
-                href={selectedConstructionLine.progressDetailsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+            {onOpenConstructionDetails && (
+              <button
+                type="button"
+                onClick={onOpenConstructionDetails}
                 className="flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-white px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 transition-colors cursor-pointer"
-                title="İlerleme detayları: metrometre.com (yeni sekmede açılır)"
+                title="İnşaat hattının detaylarını görüntüle"
               >
-                <ExternalLink className="w-3 h-3" />
-                <span>İlerleme Detayları</span>
-              </a>
+                <Train className="w-3 h-3" />
+                <span>Detaylar</span>
+              </button>
             )}
 
             {onOpenConstructionList && (
