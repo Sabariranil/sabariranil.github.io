@@ -50,6 +50,7 @@ export const ConstructionLinesModal: React.FC<ConstructionLinesModalProps> = ({
   }, []);
 
   const avgProgress = useMemo(() => {
+    if (UNDER_CONSTRUCTION_LINES.length === 0) return '0';
     const total = UNDER_CONSTRUCTION_LINES.reduce((sum, l) => sum + (l.progressPercent || 0), 0);
     const avg = total / UNDER_CONSTRUCTION_LINES.length;
     return avg % 1 === 0 ? avg.toString() : avg.toFixed(1);
