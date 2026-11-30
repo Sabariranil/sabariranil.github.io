@@ -248,13 +248,25 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     tenderAmount: '3,05 milyar TL',
     description: 'M7 hattını Mahmutbey\'den batıya doğru uzatarak Bölge Parkı, Atatürk Mahallesi, Toplu Konutlar, Tema Park ve Hastane istasyonlarına bağlayan 7,2 km\'lik metro etabı.',
     coordinates: [
-      // Güzergah: istasyon konumları verilen kesin koordinatlar; istasyonlar arası düz çizgi (yaklaşık)
+      // Güzergah: istasyonlar verilen kesin koordinatlar; ara kıvrımlar Hasan'ın paylaştığı şemadan (yaklaşık)
       [28.831071, 41.055151], // Mahmutbey
+      [28.831464, 41.059766],
+      [28.829167, 41.062992],
+      [28.825171, 41.063909],
+      [28.820922, 41.062668],
       [28.818769, 41.061556], // Bölge Parkı
+      [28.817016, 41.056875],
+      [28.813061, 41.053994],
       [28.797558, 41.051797], // Atatürk Mahallesi
+      [28.794292, 41.053021],
+      [28.791825, 41.055188],
       [28.788508, 41.055067], // Toplu Konutlar
+      [28.782849, 41.056508],
+      [28.777877, 41.058182],
       [28.772825, 41.058333], // Tema Park
-      [28.763036, 41.05635], // Hastane
+      [28.770070, 41.057157],
+      [28.767042, 41.056505],
+      [28.763036, 41.056350], // Hastane
     ],
     stations: [
       { name: 'Bölge Parkı', coordinates: [28.818769, 41.061556] },
