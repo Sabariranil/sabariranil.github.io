@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { BaseMapStyle, DatePoint, KmlLayerItem, TimeFilterMode } from '../types';
 import { isLayerActiveAtDate, formatDateLong } from '../utils/dateUtils';
-import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train } from 'lucide-react';
+import { Compass, Navigation, ZoomIn, ZoomOut, Satellite, Map as MapIcon, Moon, X, HardHat, Train, ExternalLink } from 'lucide-react';
 import { getOfficialMetroColor } from '../data/metroColors';
 import { FutureProjectLine } from '../data/futureProjectsData';
 import { LineDetail, getLineDetail } from '../data/linesData';

@@ -13,6 +13,7 @@ export interface FutureProjectLine {
   statusText: string;
   progressPercent?: number; // e.g. 85 for 85%
   targetYear?: string; // e.g. "2025" or "2026"
+  progressDetailsUrl?: string; // İlerleme detayları için dış kaynak bağlantısı
   authority: 'İBB' | 'UAB';
   authorityFullName: string;
   lengthKm: number;
@@ -40,6 +41,7 @@ export const UNDER_CONSTRUCTION_LINES: FutureProjectLine[] = [
     // metrometre.com/hat/1-m1b-kirazli-halkali-universite (19.11.2026) üzerinden.
     // Hedef açılış yılı: resmi bir kaynak bulunamadığı için boş bırakıldı.
     progressPercent: 26,
+    progressDetailsUrl: 'https://metrometre.com/hat/1-m1b-kirazli-halkali-universite',
     authority: 'İBB',
     authorityFullName: 'İstanbul Büyükşehir Belediyesi',
     // Uzunluk ve istasyon sayısı: İBB Raylı Sistemler Dairesi Başkanlığı (X, Haziran 2026)
